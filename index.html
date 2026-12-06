@@ -1589,7 +1589,7 @@
             <div class="explain-box">
               <h3 id="m3-title">步驟 1：對摺找出上邊中點 M</h3>
               <p id="m3-desc">
-                設正方形邊長為 2，先左右對摺（或僅在上邊輕捏記號），找出上邊中點 M(1, 2)，使 DM = MC = 1。
+                設單位正方形 ABCD 邊長為 1（左下 A、右下 B、右上 C、左上 D），先左右對摺（或僅在上邊輕捏記號），找出上邊中點 M，使 DM = MC = 1/2。
               </p>
               <div id="m3-math" class="math-callout emerald">
                 💡 芳賀和夫（Kazuo Haga）發現：只需把右下角頂點 B 精準摺向中點 M，不畫任何對角線，紙邊就會自動在左邊界截出 1/3 與 2/3！
@@ -1657,7 +1657,7 @@
               <canvas id="canvasCmp2"></canvas>
             </div>
             <div style="width:100%;background:#ffffff;border:1px solid #c7d2fe;border-radius:10px;padding:6px 10px;margin:2px 0 6px;font-size:0.78rem;font-weight:800;color:#1e1b4b;text-align:center;">
-              📐 相似直角三角形：<span style="color:#d97706;">△MEC（橘）</span> <span class="math">～</span> <span style="color:#059669;">△DGM（綠）</span>（AA 相似，<span class="math">∠GME = 90°</span>）
+              📐 相似直角△：<span style="color:#d97706;">△MEC（橘）</span> <span class="math">～</span> <span style="color:#059669;">△DGM（綠）</span> <span class="math">～</span> <span style="color:#e11d48;">△A'FG（紅）</span>（AA 相似，<span class="math">∠GME = 90°</span>）
             </div>
 
             <div class="theta-control-card">
@@ -1942,22 +1942,70 @@
           </div>
           <div class="ws-two-col">
             <div class="ws-diagram">
-              <svg viewBox="0 0 220 220">
-                <rect x="25" y="20" width="170" height="170" fill="#fff" stroke="#0f172a" stroke-width="2" />
-                <!-- 翻折紙片 F(25,168.75) E(195,83.75) M(110,20) A'(8,156) -->
-                <polygon points="25,168.75 195,83.75 110,20 8,156" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="1.8" />
-                <line x1="25" y1="168.75" x2="195" y2="83.75" stroke="#475569" stroke-width="1.4" stroke-dasharray="4 3" />
-                <circle cx="110" cy="20" r="3" fill="#059669" />
-                <circle cx="25" cy="133.3" r="3.8" fill="#e11d48" />
-                <text x="105" y="14" font-size="13" font-weight="bold" fill="#059669">M</text>
-                <text x="199" y="88" font-size="13" font-weight="bold">E</text>
-                <text x="12" y="137" font-size="13" font-weight="bold" fill="#e11d48">G</text>
-                <text x="12" y="24" font-size="13" font-weight="bold">D</text>
-                <text x="198" y="24" font-size="13" font-weight="bold">C</text>
-                <text class="diagram-hint" x="55" y="65" font-size="11" font-weight="bold" fill="#059669">3:4:5</text>
-                <text class="diagram-hint" x="150" y="48" font-size="11" font-weight="bold" fill="#059669">3:4:5</text>
+              <svg viewBox="0 0 256 232">
+                <defs>
+                  <marker id="haga-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M1,1 L7,4 L1,7 Z" fill="#64748b" />
+                  </marker>
+                </defs>
+                <!-- 單位正方形 ABCD: D(44,26) C(204,26) B(204,186) A(44,186), 邊長=160 -->
+                <rect x="44" y="26" width="160" height="160" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" />
+
+                <!-- 三組相似直角三角形著色：△MEC(橘)、△DGM(綠)、△A'FG(紅) -->
+                <polygon points="124,26 204,86 204,26" fill="rgba(217,119,6,0.18)" stroke="#d97706" stroke-width="1.3" />
+                <polygon points="44,26 44,132.67 124,26" fill="rgba(5,150,105,0.16)" stroke="#059669" stroke-width="1.3" />
+                <polygon points="28,154 44,166 44,132.67" fill="rgba(225,29,72,0.18)" stroke="#e11d48" stroke-width="1.3" />
+
+                <!-- 翻折紙片 F(44,166) E(204,86) M(124,26) A'(28,154) -->
+                <polygon points="44,166 204,86 124,26 28,154" fill="rgba(79,70,229,0.08)" stroke="#334155" stroke-width="1.6" />
+                <!-- 摺痕 FE -->
+                <line x1="44" y1="166" x2="204" y2="86" stroke="#4f46e5" stroke-width="1.6" stroke-dasharray="4 3" />
+                <!-- B → M 翻摺路徑示意箭頭 -->
+                <path d="M 197 178 Q 178 106 132 34" fill="none" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 3" marker-end="url(#haga-arrow)" />
+
+                <!-- 直角記號：∠C、∠D、∠GME = 90° -->
+                <polyline points="195,26 195,35 204,35" fill="none" stroke="#d97706" stroke-width="1.3" />
+                <polyline points="44,35 53,35 53,26" fill="none" stroke="#059669" stroke-width="1.3" />
+                <polyline points="118,34 126,40 132,32" fill="none" stroke="#059669" stroke-width="1.5" />
+
+                <!-- 下段 AG 紅線強調 -->
+                <line x1="44" y1="132.67" x2="44" y2="186" stroke="#e11d48" stroke-width="2.4" />
+
+                <!-- 標示證明中所有重要點：A, B, C, D, M(B'), E, F, G, A' -->
+                <circle cx="44" cy="186" r="2.6" fill="#0f172a" />
+                <circle cx="204" cy="186" r="2.6" fill="#0f172a" />
+                <circle cx="204" cy="26" r="2.6" fill="#d97706" />
+                <circle cx="44" cy="26" r="2.6" fill="#059669" />
+                <circle cx="124" cy="26" r="3.6" fill="#059669" />
+                <circle cx="204" cy="86" r="3.5" fill="#d97706" />
+                <circle cx="44" cy="166" r="3.2" fill="#4f46e5" />
+                <circle cx="44" cy="132.67" r="4" fill="#e11d48" />
+                <circle cx="28" cy="154" r="3.2" fill="#e11d48" />
+
+                <!-- 頂點與交點文字標籤 -->
+                <text x="29" y="29" font-size="12.5" font-weight="bold" fill="#0f172a">D</text>
+                <text x="209" y="29" font-size="12.5" font-weight="bold" fill="#0f172a">C</text>
+                <text x="29" y="198" font-size="12.5" font-weight="bold" fill="#0f172a">A</text>
+                <text x="208" y="198" font-size="12.5" font-weight="bold" fill="#0f172a">B</text>
+                <text x="108" y="17" font-size="12" font-weight="bold" fill="#059669">M(B')</text>
+                <text x="210" y="90" font-size="12.5" font-weight="bold" fill="#d97706">E</text>
+                <text x="50" y="175" font-size="12" font-weight="bold" fill="#4f46e5">F</text>
+                <text x="28" y="135" font-size="12.5" font-weight="bold" fill="#e11d48">G</text>
+                <text x="9" y="157" font-size="12" font-weight="bold" fill="#e11d48">A'</text>
+
+                <!-- 題目已知邊長符號（始終顯示，對應題幹 a、1-a、1/2） -->
+                <text x="76" y="21" font-size="10.5" font-weight="bold" fill="#059669">1/2</text>
+                <text x="157" y="21" font-size="10.5" font-weight="bold" fill="#d97706">1/2</text>
+                <text x="210" y="60" font-size="11" font-weight="bold" fill="#d97706">a</text>
+                <text x="210" y="142" font-size="10.5" font-weight="bold" fill="#64748b">1-a</text>
+                <text x="148" y="66" font-size="10.5" font-weight="bold" fill="#b45309">1-a</text>
+
+                <!-- 答案提示（測驗模式自動隱藏） -->
+                <text class="diagram-hint" x="62" y="72" font-size="11" font-weight="bold" fill="#059669">3:4:5</text>
+                <text class="diagram-hint" x="166" y="52" font-size="10.5" font-weight="bold" fill="#d97706">3:4:5</text>
+                <text class="diagram-hint" x="12" y="182" font-size="10" font-weight="bold" fill="#e11d48">1/3</text>
               </svg>
-              <span>圖(三)：芳賀第一定理示意圖</span>
+              <span>圖(三)：芳賀第一定理示意圖（標示全部證明點）</span>
             </div>
             <div class="ws-q-list">
               <div class="ws-q-item">
@@ -2272,6 +2320,29 @@
       ctx.strokeText(text, p.x + ox, p.y + oy);
       ctx.fillStyle = color;
       ctx.fillText(text, p.x + ox, p.y + oy);
+      ctx.restore();
+    }
+
+    function drawRightAngle3D(ctx, camera, vertex, targetA, targetB, legLen = 0.14, color = '#0f172a', zOffset = 0.016) {
+      const v1 = { x: targetA.x - vertex.x, y: targetA.y - vertex.y, z: (targetA.z || 0) - (vertex.z || 0) };
+      const v2 = { x: targetB.x - vertex.x, y: targetB.y - vertex.y, z: (targetB.z || 0) - (vertex.z || 0) };
+      const l1 = Math.hypot(v1.x, v1.y, v1.z) || 1;
+      const l2 = Math.hypot(v2.x, v2.y, v2.z) || 1;
+      const u1 = { x: (v1.x / l1) * legLen, y: (v1.y / l1) * legLen, z: (v1.z / l1) * legLen };
+      const u2 = { x: (v2.x / l2) * legLen, y: (v2.y / l2) * legLen, z: (v2.z / l2) * legLen };
+      const vz = (vertex.z || 0) + zOffset;
+      const q1 = camera.project(p3(vertex.x + u1.x, vertex.y + u1.y, vz + u1.z));
+      const q2 = camera.project(p3(vertex.x + u1.x + u2.x, vertex.y + u1.y + u2.y, vz + u1.z + u2.z));
+      const q3 = camera.project(p3(vertex.x + u2.x, vertex.y + u2.y, vz + u2.z));
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(q1.x, q1.y);
+      ctx.lineTo(q2.x, q2.y);
+      ctx.lineTo(q3.x, q3.y);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.8;
+      ctx.lineJoin = 'round';
+      ctx.stroke();
       ctx.restore();
     }
 
@@ -3301,26 +3372,30 @@
       1: {
         badge: '步驟 1 / 4：對摺標出上邊中點 M',
         title: '步驟 1：對摺找出上邊中點 M',
-        desc: '設正方形邊長為 2，先左右對摺並展開（或僅在上邊捏出記號），找出上邊中點 M(1, 2)，使 DM = MC = 1。',
-        math: '💡 芳賀第一定理預告：接下來完全不必摺對角線，只要將右下角 B 摺向 M，就能直接截出精準的 1/3 與 2/3！'
+        desc: '設單位正方形 ABCD 邊長為 1（左下 A、右下 B、右上 C、左上 D），先左右對摺並展開（或僅在上邊捏出記號），找出上邊中點 M，使 DM = MC = 1/2。',
+        math: '💡 <strong>芳賀第一定理預告：</strong>接下來完全不必摺對角線，只要將右下角 <strong>B</strong> 精準摺向上邊中點 <strong>M</strong>，就能直接截出精準的 <strong>1/3</strong> 與 <strong>2/3</strong>！'
       },
       2: {
         badge: '步驟 2 / 4：將右下角頂點 B 摺向上邊中點 M',
         title: '步驟 2：核心一摺 —— 右下角 B 精準摺向中點 M',
-        desc: '沿摺痕 FE（F(0, 0.25) 到 E(2, 1.25)）將下方紙片向上翻摺，使頂點 B(2,0) 精準疊合至上邊中點 M(1,2)！注意翻摺後的底邊與左邊界交於點 G(0, 2/3)。',
-        math: '✨ 神奇結果：交點 G 將左邊界精準分成 DG = 4/3（佔 2/3）與 AG = 2/3（佔 1/3）！'
+        desc: '沿摺痕 FE（左邊點 F 到右邊點 E）將下方紙片向上翻摺，使右下角 B 精準疊合至上邊中點 M（標為 M(B\')），左下角 A 翻至左側 A\'，翻摺後的底邊與左邊界交於點 G。',
+        math: '✨ <strong>神奇結果：</strong>翻折保持長度不變，故 <strong>EM = EB</strong>、<strong>∠GME = ∠B = 90°</strong>；交點 <strong>G</strong> 自動將左邊界分為 <strong>DG = 2/3</strong> 與 <strong>AG = 1/3</strong>！'
       },
       3: {
         badge: '步驟 3 / 4：三組 3 : 4 : 5 相似直角三角形驗證',
         title: '步驟 3：揭開秘密 —— 三組 3 : 4 : 5 相似直角三角形',
-        desc: '翻摺後露出三個直角三角形：右上 △MEC（邊長 3/4, 1, 5/4）、左上 △DGM（邊長 1, 4/3, 5/3）以及左下突出小角 △A\'FG，三者全部都是 3 : 4 : 5 相似三角形！',
-        math: '📐 畢氏驗證（邊長=1）：設 EC = a，則 a² + (1/2)² = (1-a)² ⇒ a = 3/8，故 △MEC 為 3:4:5，再由相似得 DG = (4/3)×(1/2) = 2/3！'
+        desc: '對照圖上標示的所有頂點（A、B、C、D、M(B\')、E、F、G、A\'），翻摺後同時出現三組全部為 3 : 4 : 5 的相似直角三角形：右上 △MEC（橘）、左上 △DGM（靛紫）與左下突出小角 △A\'FG（玫紅）！',
+        math: '<div style="display:flex;flex-direction:column;gap:5px;">'
+          + '<div><strong style="color:#b45309;">① 右上 △MEC（畢氏定理）：</strong>設 <span class="math">EC = a</span>，因 B 摺到 M，故 <span class="math">EM = EB = 1 − a</span>；由 <span class="math">a² + (1/2)² = (1 − a)²</span> 解得 <span class="math">a = 3/8</span>，三邊 <span class="math">EC : MC : EM = 3/8 : 4/8 : 5/8 = 3 : 4 : 5</span>。</div>'
+          + '<div><strong style="color:#3730a3;">② 左上 △DGM（AA 相似）：</strong>因 <span class="math">∠GME = ∠B = 90°</span>，故 <span class="math">∠DMG + ∠CME = 90°</span>，得 <span class="math">△DGM ～ △CME</span>！由 <span class="math">DG : DM = MC : EC = 4 : 3</span> 且 <span class="math">DM = 1/2</span>，得 <span class="math">DG = 2/3</span>，下段 <span class="math">AG = 1 − 2/3 = 1/3</span>！</div>'
+          + '<div><strong style="color:#be123c;">③ 左下 △A\'FG（延伸彩蛋）：</strong>因 <span class="math">∠FA\'G = ∠A = 90°</span> 且對頂角 <span class="math">∠A\'GF = ∠DGM</span>，小角 <span class="math">△A\'FG</span> 同樣為 <span class="math">3 : 4 : 5</span>（三邊 <span class="math">1/8 : 1/6 : 5/24</span>）！</div>'
+          + '</div>'
       },
       4: {
         badge: '步驟 4 / 4：過 G 點水平摺出 1/3 並攤開完成三等分',
         title: '步驟 4：沿 G 點摺出水平三等分線並攤開完成！',
-        desc: '展開翻摺角保留 G 點標記，過 G(0, 2/3) 水平摺入下側 1/3，再將上方剩餘 2/3 對摺平分並攤開，即完成漂亮的三等分！',
-        math: '★ 進階彩蛋：在分頁 4 的探索器中，只要把 M 點移到 x = 2/3 處再做同樣一摺，下段 AG 就會變成 1/5（五等分）！'
+        desc: '展開翻摺角並保留左邊界的 G 點標記（AG = 1/3），過 G 點水平摺入下側 1/3，再將上方剩餘 2/3 對摺平分並攤開，即完成漂亮的三等分！',
+        math: '★ <strong>進階彩蛋：</strong>在「分頁 5：等分原理探索」的芳賀動態滑桿中，只要把點 <strong>M</strong> 移到距右角 <span class="math">x = 2/3</span> 處一摺，下段 <strong>AG</strong> 就會變成 <strong>1/5</strong>（五等分）；移到 <span class="math">x = 3/4</span> 則一摺截出 <strong>1/7</strong>！'
       }
     };
 
@@ -3331,7 +3406,7 @@
       document.getElementById('m3-step-badge').textContent = info.badge;
       document.getElementById('m3-title').textContent = info.title;
       document.getElementById('m3-desc').textContent = info.desc;
-      document.getElementById('m3-math').textContent = info.math;
+      document.getElementById('m3-math').innerHTML = info.math;
       for (let i = 1; i <= 4; i++) {
         document.getElementById(`m3-btn-${i}`).className = i === m3State.step ? 'step-card-btn active-emerald' : 'step-card-btn';
       }
@@ -3460,8 +3535,15 @@
         if (showNotes) {
           drawDashed3D(ctx, camera, MB, M, '#059669', [5, 4], 1.8);
           drawPoint3D(ctx, camera, M, '#059669', 4.4);
-          drawLabel3D(ctx, camera, M, 'M (1/2)', '#065f46', -18, -10);
-          drawLabel3D(ctx, camera, B, 'B', '#0f172a', 6, 14);
+          drawPoint3D(ctx, camera, A, '#0f172a', 3.0);
+          drawPoint3D(ctx, camera, B, '#0f172a', 3.0);
+          drawPoint3D(ctx, camera, C, '#0f172a', 3.0);
+          drawPoint3D(ctx, camera, D, '#0f172a', 3.0);
+          drawLabel3D(ctx, camera, A, 'A', '#0f172a', -16, 14);
+          drawLabel3D(ctx, camera, B, 'B', '#0f172a', 8, 14);
+          drawLabel3D(ctx, camera, C, 'C', '#0f172a', 8, -6);
+          drawLabel3D(ctx, camera, D, 'D', '#0f172a', -16, -6);
+          drawLabel3D(ctx, camera, M, 'M (1/2)', '#065f46', -22, -10);
         }
       } else if (m3State.step === 2) {
         const eProg = easeCos(prog);
@@ -3471,15 +3553,29 @@
         scene.addPoly(liftPts([F, Af, Bf, E], eProg > 0.96 ? 0.006 : 0), m3Theme.front, m3Theme.back, m3Theme.border, 1.6, 4, eProg > 0.02 && eProg < 0.98);
         scene.flush(ctx);
         if (showNotes) {
+          // 虛線顯示原正方形底邊位置 A、B，方便對照 B→M 與 A→A'
+          drawDashed3D(ctx, camera, F, A, '#94a3b8', [4, 4], 1.2, 0.002);
+          drawDashed3D(ctx, camera, A, B, '#94a3b8', [4, 4], 1.2, 0.002);
+          drawDashed3D(ctx, camera, B, E, '#94a3b8', [4, 4], 1.2, 0.002);
           drawDashed3D(ctx, camera, F, E, '#059669', [5, 3], 2.0, 0.015);
-          drawPoint3D(ctx, camera, M, '#059669', 4.2, 0.016);
+          drawPoint3D(ctx, camera, C, '#0f172a', 3.0, 0.014);
+          drawPoint3D(ctx, camera, D, '#0f172a', 3.0, 0.014);
+          drawPoint3D(ctx, camera, M, '#059669', 4.4, 0.016);
+          drawPoint3D(ctx, camera, E, '#d97706', 4.0, 0.016);
+          drawPoint3D(ctx, camera, F, '#4f46e5', 3.8, 0.016);
+          drawLabel3D(ctx, camera, C, 'C', '#0f172a', 8, -6);
+          drawLabel3D(ctx, camera, D, 'D', '#0f172a', -16, -6);
+          drawLabel3D(ctx, camera, A, 'A', '#64748b', -16, 14);
+          drawLabel3D(ctx, camera, B, 'B', '#64748b', 8, 14);
+          drawLabel3D(ctx, camera, M, eProg > 0.92 ? "M(B')" : 'M', '#065f46', -18, -11);
+          drawLabel3D(ctx, camera, E, 'E', '#b45309', 8, 4);
+          drawLabel3D(ctx, camera, F, 'F', '#3730a3', 8, 9);
           if (eProg > 0.85) {
             drawPoint3D(ctx, camera, G, '#e11d48', 4.8, 0.018);
-            drawLabel3D(ctx, camera, G, 'G (1/3)', '#e11d48', -50, 4);
+            drawPoint3D(ctx, camera, Af, '#e11d48', 3.6, 0.018);
+            drawLabel3D(ctx, camera, G, 'G (1/3)', '#e11d48', -52, 2);
+            drawLabel3D(ctx, camera, Af, "A'", '#be123c', -22, 4);
           }
-          drawLabel3D(ctx, camera, M, 'M', '#065f46', -4, -10);
-          drawLabel3D(ctx, camera, E, 'E', '#0f172a', 8, 4);
-          drawLabel3D(ctx, camera, F, 'F', '#0f172a', -14, 6);
         }
       } else if (m3State.step === 3) {
         scene.addPoly([F, E, C, D], m3Theme.front, m3Theme.back, m3Theme.border, 1.8, 0, false);
@@ -3488,26 +3584,69 @@
         scene.addPoly(liftPts([F, Af, Bf, E], 0.006), m3Theme.front, m3Theme.back, m3Theme.border, 1.6, 3, false);
         if (showNotes) {
           if (prog > 0.15) {
-            scene.addPoly(liftPts([M, E, C], 0.010), 'rgba(217,119,6,0.28)', 'rgba(217,119,6,0.28)', '#d97706', 1.8, 6, false);
+            scene.addPoly(liftPts([M, E, C], 0.010), 'rgba(217,119,6,0.28)', 'rgba(217,119,6,0.28)', '#d97706', 2.0, 6, false);
           }
           if (prog > 0.45) {
-            scene.addPoly(liftPts([D, G, M], 0.010), 'rgba(79,70,229,0.22)', 'rgba(79,70,229,0.22)', '#4f46e5', 1.8, 6, false);
+            scene.addPoly(liftPts([D, G, M], 0.010), 'rgba(79,70,229,0.22)', 'rgba(79,70,229,0.22)', '#4f46e5', 2.0, 6, false);
           }
           if (prog > 0.72) {
-            scene.addPoly(liftPts([F, Af, G], 0.012), 'rgba(225,29,72,0.26)', 'rgba(225,29,72,0.26)', '#e11d48', 1.8, 8, false);
+            scene.addPoly(liftPts([F, Af, G], 0.012), 'rgba(225,29,72,0.26)', 'rgba(225,29,72,0.26)', '#e11d48', 2.0, 8, false);
           }
         }
         scene.flush(ctx);
         if (showNotes) {
-          drawPoint3D(ctx, camera, M, '#059669', 4.2, 0.018);
-          drawPoint3D(ctx, camera, G, '#e11d48', 4.8, 0.018);
-          if (prog > 0.15) drawLabel3D(ctx, camera, p3(1.62, 1.72), '3:4:5', '#b45309', -14, 4);
+          // 虛線保留原正方形下半邊 A、B 位置，清楚呈現 EM = EB 與 AG = 1/3
+          drawDashed3D(ctx, camera, F, A, '#94a3b8', [4, 4], 1.3, 0.003);
+          drawDashed3D(ctx, camera, A, B, '#94a3b8', [4, 4], 1.3, 0.003);
+          drawDashed3D(ctx, camera, B, E, '#94a3b8', [4, 4], 1.3, 0.003);
+          drawDashed3D(ctx, camera, F, E, '#475569', [5, 3], 1.6, 0.015);
+          if (prog > 0.72) {
+            drawDashed3D(ctx, camera, A, G, '#e11d48', [], 2.6, 0.016);
+          }
+
+          // 四個關鍵直角記號：∠C、∠D、∠GME = 90°、∠FA'G = 90°
+          drawRightAngle3D(ctx, camera, C, M, E, 0.14, '#d97706', 0.016);
+          drawRightAngle3D(ctx, camera, D, G, M, 0.14, '#4f46e5', 0.016);
+          drawRightAngle3D(ctx, camera, M, G, E, 0.15, '#059669', 0.017);
+          if (prog > 0.72) {
+            drawRightAngle3D(ctx, camera, Af, F, G, 0.10, '#e11d48', 0.018);
+          }
+
+          // 標示證明中提及的全部 9 個點：A, B, C, D, M(B'), E, F, G, A'
+          drawPoint3D(ctx, camera, A, '#64748b', 3.0, 0.012);
+          drawPoint3D(ctx, camera, B, '#64748b', 3.0, 0.012);
+          drawPoint3D(ctx, camera, C, '#d97706', 3.8, 0.018);
+          drawPoint3D(ctx, camera, D, '#4f46e5', 3.8, 0.018);
+          drawPoint3D(ctx, camera, M, '#059669', 4.6, 0.019);
+          drawPoint3D(ctx, camera, E, '#d97706', 4.2, 0.019);
+          drawPoint3D(ctx, camera, F, '#4f46e5', 3.8, 0.019);
+          drawPoint3D(ctx, camera, G, '#e11d48', 4.8, 0.020);
+          drawPoint3D(ctx, camera, Af, '#e11d48', 4.0, 0.020);
+
+          drawLabel3D(ctx, camera, A, 'A', '#64748b', -16, 14);
+          drawLabel3D(ctx, camera, B, 'B', '#64748b', 8, 14);
+          drawLabel3D(ctx, camera, C, 'C', '#b45309', 8, -6);
+          drawLabel3D(ctx, camera, D, 'D', '#3730a3', -16, -6);
+          drawLabel3D(ctx, camera, M, "M(B')", '#065f46', -18, -12);
+          drawLabel3D(ctx, camera, E, 'E', '#b45309', 8, 4);
+          drawLabel3D(ctx, camera, F, 'F', '#3730a3', 8, 9);
+          drawLabel3D(ctx, camera, G, 'G', '#e11d48', -18, 2);
+          drawLabel3D(ctx, camera, Af, "A'", '#be123c', -22, 4);
+
+          // 依步驟進度點亮三組 3:4:5 相似三角形的邊長與比例標記
+          if (prog > 0.15) {
+            drawLabel3D(ctx, camera, p3(1.5, 2.0), '1/2', '#b45309', -10, -10);
+            drawLabel3D(ctx, camera, p3(2.0, 1.64), '3/8', '#b45309', 8, 4);
+            drawLabel3D(ctx, camera, p3(1.55, 1.56), '5/8', '#b45309', -12, 13);
+            drawLabel3D(ctx, camera, p3(1.68, 1.76), '3:4:5', '#b45309', -14, 4);
+          }
           if (prog > 0.45) {
-            drawLabel3D(ctx, camera, p3(0.35, 1.55), '3:4:5', '#3730a3', -14, 4);
-            drawLabel3D(ctx, camera, p3(0, 1.33), '2/3', '#3730a3', -28, 4);
+            drawLabel3D(ctx, camera, p3(0.5, 2.0), '1/2', '#3730a3', -10, -10);
+            drawLabel3D(ctx, camera, p3(0, 1.35), '2/3', '#3730a3', -28, 4);
+            drawLabel3D(ctx, camera, p3(0.36, 1.56), '3:4:5', '#3730a3', -14, 4);
           }
           if (prog > 0.72) {
-            drawLabel3D(ctx, camera, G, 'G (下1/3)', '#e11d48', -62, 4);
+            drawLabel3D(ctx, camera, p3(0.0, 0.04), 'AG = 1/3', '#e11d48', 10, 16);
           }
         }
       } else {
@@ -3521,6 +3660,8 @@
           if (showNotes) {
             drawPoint3D(ctx, camera, G, '#e11d48', 4.5, 0.016);
             drawLabel3D(ctx, camera, G, 'G (1/3)', '#e11d48', -50, 4);
+            drawLabel3D(ctx, camera, C, 'C', '#0f172a', 8, -6);
+            drawLabel3D(ctx, camera, D, 'D', '#0f172a', -16, -6);
           }
         } else if (prog <= 0.72) {
           const fH = Math.sin(easeCos((prog - 0.32) / 0.40) * Math.PI) * 0.92;
@@ -3535,6 +3676,8 @@
           if (showNotes) {
             drawDashed3D(ctx, camera, Y1L, Y1R, '#059669', [5, 3], 2.2, 0.016);
             drawDashed3D(ctx, camera, Y2L, Y2R, '#059669', [5, 3], 2.2, 0.016);
+            drawPoint3D(ctx, camera, G, '#e11d48', 4.2, 0.018);
+            drawLabel3D(ctx, camera, G, 'G', '#e11d48', -18, 4);
           }
         } else {
           scene.addPoly([A, B, C, D], m3Theme.front, m3Theme.back, m3Theme.border, 1.8, 0, false);
@@ -3542,6 +3685,12 @@
           if (showNotes) {
             drawDashed3D(ctx, camera, Y1L, Y1R, '#059669', [], 2.5, 0.016);
             drawDashed3D(ctx, camera, Y2L, Y2R, '#059669', [], 2.5, 0.016);
+            drawPoint3D(ctx, camera, G, '#e11d48', 4.4, 0.018);
+            drawLabel3D(ctx, camera, A, 'A', '#0f172a', -16, 14);
+            drawLabel3D(ctx, camera, B, 'B', '#0f172a', 8, 14);
+            drawLabel3D(ctx, camera, C, 'C', '#0f172a', 8, -6);
+            drawLabel3D(ctx, camera, D, 'D', '#0f172a', -16, -6);
+            drawLabel3D(ctx, camera, G, 'G (1/3)', '#e11d48', -50, 4);
             drawLabel3D(ctx, camera, p3(1.0, 1 / 3), '1/3', '#065f46', -10, 4);
             drawLabel3D(ctx, camera, p3(1.0, 1.0), '1/3', '#065f46', -10, 4);
             drawLabel3D(ctx, camera, p3(1.0, 5 / 3), '1/3', '#065f46', -10, 4);
@@ -3698,16 +3847,19 @@
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, size, size);
 
-      const pad = 28;
-      const W = size - pad * 2;
-      const toXY = (u, v) => ({ x: pad + u * W, y: pad + (1 - v) * W });
+      // 左側保留較寬邊距，確保翻折突出點 A' 與 G 的標籤不會裁切
+      const padL = 44, padR = 30, padT = 30, padB = 26;
+      const W = Math.min(size - padL - padR, size - padT - padB);
+      const ox = padL + ((size - padL - padR) - W) / 2;
+      const oy = padT + ((size - padT - padB) - W) / 2;
+      const toXY = (u, v) => ({ x: ox + u * W, y: oy + (1 - v) * W });
 
       // 芳賀定理計算（單位正方形，B(1,0) 摺向 M(1-x, 1)，其中 x = MC 為距右角距離）
       const dg = (2 * x) / (1 + x);
       const ag = (1 - x) / (1 + x);
       const ec = (1 - x * x) / 2; // 驗證: a^2 + x^2 = (1-a)^2 => 2a = 1 - x^2
       const eb = 1 - ec;
-      // 摺痕為 BM 垂直平分線: -x(u - (2-x)/2) + (v - 1/2) = 0 => v = x*u + (1-x)^2/2
+      // 摺痕為 BM 垂直平分線: v = x*u + (1-x)^2/2
       const fY = ((1 - x) * (1 - x)) / 2;
       // A(0,0) 關於摺痕 x*u - v + fY = 0 之對稱點 A'
       const Acoef = x, Bcoef = -1, Ccoef = fY;
@@ -3717,75 +3869,148 @@
 
       ctx.fillStyle = '#ffffff';
       ctx.strokeStyle = '#0f172a';
-      ctx.lineWidth = 2;
-      ctx.fillRect(pad, pad, W, W);
-      ctx.strokeRect(pad, pad, W, W);
+      ctx.lineWidth = 1.9;
+      ctx.fillRect(ox, oy, W, W);
+      ctx.strokeRect(ox, oy, W, W);
 
       // 翻折後的四邊形 [F, A', M, E]
       const pA = toXY(0, 0), pB = toXY(1, 0), pC = toXY(1, 1), pD = toXY(0, 1);
       const pF = toXY(0, fY), pE = toXY(1, eb), pM = toXY(1 - x, 1), pAp = toXY(ax, ay), pG = toXY(0, ag);
-      ctx.fillStyle = 'rgba(79, 70, 229, 0.10)';
+      ctx.fillStyle = 'rgba(79, 70, 229, 0.09)';
       ctx.strokeStyle = '#4f46e5';
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(pF.x, pF.y); ctx.lineTo(pAp.x, pAp.y); ctx.lineTo(pM.x, pM.y); ctx.lineTo(pE.x, pE.y);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      // 標示兩組相似直角三角形：△MEC（橘） ～ △DGM（綠）
-      ctx.fillStyle = 'rgba(217, 119, 6, 0.25)';
+      // 標示三組相似直角三角形：△MEC（橘） ～ △DGM（綠） ～ △A'FG（紅）
+      ctx.fillStyle = 'rgba(217, 119, 6, 0.24)';
       ctx.strokeStyle = '#d97706';
-      ctx.lineWidth = 1.8;
+      ctx.lineWidth = 1.7;
       ctx.beginPath();
       ctx.moveTo(pM.x, pM.y); ctx.lineTo(pE.x, pE.y); ctx.lineTo(pC.x, pC.y);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = 'rgba(5, 150, 105, 0.22)';
+      ctx.fillStyle = 'rgba(5, 150, 105, 0.20)';
       ctx.strokeStyle = '#059669';
-      ctx.lineWidth = 1.8;
+      ctx.lineWidth = 1.7;
       ctx.beginPath();
       ctx.moveTo(pD.x, pD.y); ctx.lineTo(pG.x, pG.y); ctx.lineTo(pM.x, pM.y);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      // 標出 G 點水平線
+      ctx.fillStyle = 'rgba(225, 29, 72, 0.20)';
+      ctx.strokeStyle = '#e11d48';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(pF.x, pF.y); ctx.lineTo(pAp.x, pAp.y); ctx.lineTo(pG.x, pG.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 摺痕 FE（藍紫虛線）
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = '#4f46e5';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(pF.x, pF.y); ctx.lineTo(pE.x, pE.y); ctx.stroke();
+      ctx.restore();
+
+      // 2D 直角記號輔助函式
+      const drawRightAngle2D = (V, P1, P2, leg, color) => {
+        const d1x = P1.x - V.x, d1y = P1.y - V.y, l1 = Math.hypot(d1x, d1y) || 1;
+        const d2x = P2.x - V.x, d2y = P2.y - V.y, l2 = Math.hypot(d2x, d2y) || 1;
+        const u1x = (d1x / l1) * leg, u1y = (d1y / l1) * leg;
+        const u2x = (d2x / l2) * leg, u2y = (d2y / l2) * leg;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(V.x + u1x, V.y + u1y);
+        ctx.lineTo(V.x + u1x + u2x, V.y + u1y + u2y);
+        ctx.lineTo(V.x + u2x, V.y + u2y);
+        ctx.stroke();
+        ctx.restore();
+      };
+      drawRightAngle2D(pC, pM, pE, 9, '#d97706');
+      drawRightAngle2D(pD, pG, pM, 9, '#059669');
+      drawRightAngle2D(pM, pG, pE, 9.5, '#4f46e5');
+      if (Math.hypot(pAp.x - pF.x, pAp.y - pF.y) > 12) {
+        drawRightAngle2D(pAp, pF, pG, 6.5, '#e11d48');
+      }
+
+      // 強調下段 AG 與 G 點水平截線
       const pGR = toXY(1, ag);
       ctx.save();
-      ctx.setLineDash([5, 3]);
       ctx.strokeStyle = '#e11d48';
-      ctx.lineWidth = 1.8;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pG.x, pG.y); ctx.stroke();
+      ctx.setLineDash([5, 3]);
+      ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.moveTo(pG.x, pG.y); ctx.lineTo(pGR.x, pGR.y); ctx.stroke();
       ctx.restore();
 
-      [pM, pG, pE].forEach((pt, idx) => {
+      // 繪製全部證明點：A, B, C, D, M(B'), E, F, G, A'
+      const drawDot = (pt, col, r) => {
+        ctx.save();
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, idx === 2 ? 3.5 : 4.2, 0, Math.PI * 2);
-        ctx.fillStyle = idx === 0 ? '#059669' : idx === 1 ? '#e11d48' : '#d97706';
+        ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = col;
         ctx.fill();
-      });
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+        ctx.restore();
+      };
+      drawDot(pA, '#0f172a', 2.8);
+      drawDot(pB, '#0f172a', 2.8);
+      drawDot(pC, '#d97706', 3.0);
+      drawDot(pD, '#059669', 3.0);
+      drawDot(pM, '#059669', 4.3);
+      drawDot(pE, '#d97706', 3.8);
+      drawDot(pF, '#4f46e5', 3.5);
+      drawDot(pG, '#e11d48', 4.4);
+      drawDot(pAp, '#e11d48', 3.5);
 
-      ctx.font = 'bold 12px sans-serif';
-      ctx.fillStyle = '#0f172a';
-      ctx.fillText('A', pA.x - 14, pA.y + 12);
-      ctx.fillText('B', pB.x + 6, pB.y + 12);
-      ctx.fillText('C', pC.x + 6, pC.y + 2);
-      ctx.fillText('D', pD.x - 14, pD.y + 2);
-      ctx.fillStyle = '#059669';
-      ctx.fillText(`M`, pM.x - 5, pM.y - 8);
-      ctx.fillStyle = '#d97706';
-      ctx.fillText('E', pE.x + 6, pE.y + 4);
-      ctx.fillStyle = '#e11d48';
-      ctx.fillText('G', pG.x - 15, pG.y + 4);
+      const drawHaloText = (text, tx, ty, col, font = 'bold 11.5px sans-serif') => {
+        ctx.save();
+        ctx.font = font;
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(255,255,255,0.92)';
+        ctx.strokeText(text, tx, ty);
+        ctx.fillStyle = col;
+        ctx.fillText(text, tx, ty);
+        ctx.restore();
+      };
 
-      ctx.font = 'bold 10.5px sans-serif';
-      ctx.fillStyle = '#b45309';
-      ctx.fillText('△MEC', (pM.x + pE.x + pC.x) / 3 - 15, (pM.y + pE.y + pC.y) / 3 + 4);
-      ctx.fillStyle = '#065f46';
-      ctx.fillText('△DGM', (pD.x + pG.x + pM.x) / 3 - 14, (pD.y + pG.y + pM.y) / 3 + 4);
+      drawHaloText('A', pA.x - 14, pA.y + 13, '#0f172a');
+      drawHaloText('B', pB.x + 6, pB.y + 13, '#0f172a');
+      drawHaloText('C', pC.x + 6, pC.y + 3, '#0f172a');
+      drawHaloText('D', pD.x - 14, pD.y + 3, '#0f172a');
+      drawHaloText("M(B')", pM.x - 14, pM.y - 9, '#059669');
+      drawHaloText('E', pE.x + 7, pE.y + 4, '#d97706');
+      drawHaloText('F', pF.x + 6, pF.y + 10, '#4f46e5');
+      drawHaloText('G', pG.x - 16, pG.y + 4, '#e11d48');
+      drawHaloText("A'", Math.max(4, pAp.x - 18), pAp.y + 4, '#be123c');
+
+      // 動態邊長代號：x (MC)、1-x (DM)、a (EC)
+      drawHaloText('x', (pM.x + pC.x) / 2 - 4, pM.y - 6, '#b45309', 'bold 10.5px sans-serif');
+      drawHaloText('1-x', (pD.x + pM.x) / 2 - 9, pM.y - 6, '#065f46', 'bold 10.5px sans-serif');
+      if (pE.y - pC.y > 22) {
+        drawHaloText('a', pC.x + 7, (pC.y + pE.y) / 2 + 4, '#b45309', 'bold 10.5px sans-serif');
+      }
+
+      if (pE.y - pC.y > 26 && pC.x - pM.x > 38) {
+        drawHaloText('△MEC', (pM.x + pE.x + pC.x) / 3 - 16, (pM.y + pE.y + pC.y) / 3 + 4, '#b45309', 'bold 10px sans-serif');
+      }
+      if (pG.y - pD.y > 32 && pM.x - pD.x > 34) {
+        drawHaloText('△DGM', (pD.x + pG.x + pM.x) / 3 - 15, (pD.y + pG.y + pM.y) / 3 + 4, '#065f46', 'bold 10px sans-serif');
+      }
 
       let tag = `x = ${x.toFixed(2)}`;
       if (Math.abs(x - 0.5) < 0.012) tag = 'x = 0.50 (1/2) ★ 截出 1/3！';
